@@ -1,0 +1,113 @@
+{
+  "name": "exp2_s44",
+  "best_epoch": 100,
+  "val_loss": 0.00012734199117403477,
+  "val_acc": 1.0,
+  "train_loss": 1.7954791474039666e-05,
+  "train_acc": 1.0,
+  "macro_f1": 1.0,
+  "val_video_acc": 1.0,
+  "n_params": 100739,
+  "n_train_windows": 416,
+  "n_train_videos": 18,
+  "n_val_windows": 165,
+  "per_class": {
+    "class00": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 55
+    },
+    "class01": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 64
+    },
+    "class02": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 46
+    }
+  },
+  "most_confused_pair": null,
+  "extra_eval": {
+    "extra_val": {
+      "loss": 0.9373674392700195,
+      "acc": 0.851063829787234,
+      "macro_f1": 0.8446534692239162,
+      "n_windows": 141,
+      "n_videos": 6,
+      "video_acc": 1.0,
+      "per_class": {
+        "class00": {
+          "precision": 0.9183673469387755,
+          "recall": 0.8181818181818182,
+          "f1": 0.8653846153846154,
+          "support": 55
+        },
+        "class01": {
+          "precision": 0.75,
+          "recall": 0.7317073170731707,
+          "f1": 0.7407407407407408,
+          "support": 41
+        },
+        "class02": {
+          "precision": 0.8653846153846154,
+          "recall": 1.0,
+          "f1": 0.9278350515463918,
+          "support": 45
+        }
+      },
+      "most_confused_pair": {
+        "class_a": "class00",
+        "class_b": "class01",
+        "class00_as_class01": 10,
+        "class01_as_class00": 4,
+        "total_errors": 14
+      },
+      "confusion": [
+        [
+          45,
+          10,
+          0
+        ],
+        [
+          4,
+          30,
+          7
+        ],
+        [
+          0,
+          0,
+          45
+        ]
+      ]
+    }
+  },
+  "config": {
+    "dataset": "data\\dataset_subtle\\windows.npz",
+    "name": "exp2_s44",
+    "out_dir": null,
+    "train_splits": [
+      "train",
+      "extra_train"
+    ],
+    "epochs": 100,
+    "lr": 0.001,
+    "batch_size": 64,
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "weight_decay": 0.0,
+    "seed": 44,
+    "input_dim": 720,
+    "window": 30,
+    "stride": 5,
+    "fps": 30.0,
+    "dataset_file": "C:\\final_project\\final_project\\data\\dataset_subtle\\windows.npz"
+  }
+}

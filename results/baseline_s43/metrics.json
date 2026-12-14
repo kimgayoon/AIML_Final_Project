@@ -1,0 +1,170 @@
+{
+  "name": "baseline_s43",
+  "best_epoch": 14,
+  "val_loss": 0.03142857551574707,
+  "val_acc": 0.9878787878787879,
+  "train_loss": 0.000352166302036494,
+  "train_acc": 1.0,
+  "macro_f1": 0.9866402116402117,
+  "val_video_acc": 1.0,
+  "n_params": 100739,
+  "n_train_windows": 233,
+  "n_train_videos": 9,
+  "n_val_windows": 165,
+  "per_class": {
+    "class00": {
+      "precision": 0.9649122807017544,
+      "recall": 1.0,
+      "f1": 0.9821428571428572,
+      "support": 55
+    },
+    "class01": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 64
+    },
+    "class02": {
+      "precision": 1.0,
+      "recall": 0.9565217391304348,
+      "f1": 0.9777777777777777,
+      "support": 46
+    }
+  },
+  "most_confused_pair": {
+    "class_a": "class00",
+    "class_b": "class02",
+    "class00_as_class02": 0,
+    "class02_as_class00": 2,
+    "total_errors": 2
+  },
+  "extra_eval": {
+    "extra_train": {
+      "loss": 3.910926103591919,
+      "acc": 0.5573770491803278,
+      "macro_f1": 0.44293381037567087,
+      "n_windows": 183,
+      "n_videos": 9,
+      "video_acc": 0.6666666666666666,
+      "per_class": {
+        "class00": {
+          "precision": 0.5,
+          "recall": 0.7037037037037037,
+          "f1": 0.5846153846153846,
+          "support": 54
+        },
+        "class01": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 64
+        },
+        "class02": {
+          "precision": 0.5981308411214953,
+          "recall": 0.9846153846153847,
+          "f1": 0.7441860465116279,
+          "support": 65
+        }
+      },
+      "most_confused_pair": {
+        "class_a": "class00",
+        "class_b": "class01",
+        "class00_as_class01": 0,
+        "class01_as_class00": 37,
+        "total_errors": 37
+      },
+      "confusion": [
+        [
+          38,
+          0,
+          16
+        ],
+        [
+          37,
+          0,
+          27
+        ],
+        [
+          1,
+          0,
+          64
+        ]
+      ]
+    },
+    "extra_val": {
+      "loss": 3.6276021003723145,
+      "acc": 0.6382978723404256,
+      "macro_f1": 0.5103174603174603,
+      "n_windows": 141,
+      "n_videos": 6,
+      "video_acc": 0.6666666666666666,
+      "per_class": {
+        "class00": {
+          "precision": 0.676923076923077,
+          "recall": 0.8,
+          "f1": 0.7333333333333334,
+          "support": 55
+        },
+        "class01": {
+          "precision": 1.0,
+          "recall": 0.024390243902439025,
+          "f1": 0.047619047619047616,
+          "support": 41
+        },
+        "class02": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.7499999999999999,
+          "support": 45
+        }
+      },
+      "most_confused_pair": {
+        "class_a": "class00",
+        "class_b": "class01",
+        "class00_as_class01": 0,
+        "class01_as_class00": 21,
+        "total_errors": 21
+      },
+      "confusion": [
+        [
+          44,
+          0,
+          11
+        ],
+        [
+          21,
+          1,
+          19
+        ],
+        [
+          0,
+          0,
+          45
+        ]
+      ]
+    }
+  },
+  "config": {
+    "dataset": "data\\dataset_subtle\\windows.npz",
+    "name": "baseline_s43",
+    "out_dir": null,
+    "train_splits": [
+      "train"
+    ],
+    "epochs": 100,
+    "lr": 0.001,
+    "batch_size": 64,
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "weight_decay": 0.0,
+    "seed": 43,
+    "input_dim": 720,
+    "window": 30,
+    "stride": 5,
+    "fps": 30.0,
+    "dataset_file": "C:\\final_project\\final_project\\data\\dataset_subtle\\windows.npz"
+  }
+}

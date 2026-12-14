@@ -1,0 +1,7 @@
+video,true,windows,window_acc,majority_pred
+class00_v02,class00,28,1.000,class00
+class00_v04,class00,27,1.000,class00
+class01_v03,class01,30,1.000,class01
+class01_v04,class01,34,1.000,class01
+class02_v02,class02,30,1.000,class02
+class02_v04,class02,16,1.000,class02

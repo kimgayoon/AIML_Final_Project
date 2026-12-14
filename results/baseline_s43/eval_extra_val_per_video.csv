@@ -1,0 +1,7 @@
+video,true,windows,window_acc,majority_pred
+subtle_class00_v01,class00,24,1.000,class00
+subtle_class00_v05,class00,31,0.645,class00
+subtle_class01_v02,class01,21,0.000,class00
+subtle_class01_v05,class01,20,0.050,class02
+subtle_class02_v01,class02,30,1.000,class02
+subtle_class02_v05,class02,15,1.000,class02

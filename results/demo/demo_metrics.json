@@ -1,0 +1,28 @@
+{
+  "frames_labelled": 1230,
+  "frames_scored": 988,
+  "frame_acc_excluding_still": 0.6022267206477733,
+  "frame_acc_if_still_forced_to_a_class": 0.6138211382113821,
+  "confusion": [
+    [
+      565,
+      0,
+      25
+    ],
+    [
+      174,
+      0,
+      103
+    ],
+    [
+      91,
+      0,
+      30
+    ]
+  ],
+  "classes": [
+    "class00",
+    "class01",
+    "class02"
+  ]
+}

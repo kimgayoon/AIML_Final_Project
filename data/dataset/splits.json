@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "val_per_class": 2,
+  "split": {
+    "class00_v04": "val",
+    "class00_v02": "val",
+    "class00_v03": "train",
+    "class00_v05": "train",
+    "class00_v01": "train",
+    "class01_v04": "val",
+    "class01_v03": "val",
+    "class01_v01": "train",
+    "class01_v05": "train",
+    "class01_v02": "train",
+    "class02_v04": "val",
+    "class02_v02": "val",
+    "class02_v03": "train",
+    "class02_v01": "train",
+    "class02_v05": "train"
+  }
+}

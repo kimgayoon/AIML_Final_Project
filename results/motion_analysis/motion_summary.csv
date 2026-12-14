@@ -1,0 +1,7 @@
+set,class,n_videos,elbow_flexion_peak_deg_mean,elbow_flexion_peak_deg_sd,trunk_lean_peak_deg_mean,trunk_lean_peak_deg_sd,trunk_twist_peak_deg_mean,trunk_twist_peak_deg_sd
+original,class00,5,32.58,2.21,7.41,1.46,4.59,1.92
+original,class01,5,105.38,13.68,7.43,3.95,5.64,0.26
+original,class02,5,31.50,1.92,6.15,0.36,11.62,2.55
+subtle,class00,5,32.44,6.94,7.48,2.32,3.83,1.34
+subtle,class01,5,97.69,39.85,6.37,4.51,4.68,0.67
+subtle,class02,5,25.73,4.60,6.09,2.08,15.08,7.35

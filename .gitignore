@@ -1,0 +1,14 @@
+# 영상은 올리지 않는다 (키포인트만)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.webm
+videos/*
+subtle/*
+demo/*.mp4
+data/previews*/
+data/dataset*/windows.npz
+__pycache__/
+*.pyc

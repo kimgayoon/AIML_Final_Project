@@ -1,0 +1,65 @@
+# 어깨 외전 3가지 수행 방식 분류 (MediaPipe 3D 키포인트 + MLP)
+
+재활 동작인 어깨 외전(팔을 옆으로 들어 올리기)을 세 가지 수행 방식으로 나누어 분류한다.
+- class00: 팔꿈치를 편 정자세 / class01: 팔꿈치를 굽힌 동작 / class02: 몸통을 기울인 동작
+- 영상에서 MediaPipe Pose로 3D 관절 좌표를 뽑고, 1초 구간(30프레임)을 MLP로 분류한다.
+- 원본·데모 영상은 저장소에 올리지 않고, 키포인트(npz)와 라벨, 학습된 모델, 결과만 올린다.
+
+## 환경
+- Python 3.12.10 (Windows, `py` 런처 기준)
+- `py -m pip install -r requirements.txt`
+
+## 폴더 구조 (원본 영상은 저장소에 포함하지 않음)
+```
+scripts/   p1_create_raw_keypoints.py, build_dataset.py, train_baseline.py,
+           analyze_motion.py, compare_runs.py, evaluate_model.py
+data/      raw_keypoints*/ (키포인트 npz), dataset*/ (윈도우, splits.json)
+results/   baseline/, exp2_s42/ ..., comparison/, motion_analysis/
+videos/ subtle/ demo/   (로컬 전용: 클래스별 class00_v01.mp4 형식)
+```
+
+## 재실행 순서 (영상이 있을 때)
+키포인트(`data\raw_keypoints*`)가 이미 저장소에 있으므로 영상 없이 두 번째 줄부터 실행해도 된다. 학습 영상은 `videos\`(`class00_v01.mp4` 형식)에 둔다.
+```
+py scripts\p1_create_raw_keypoints.py
+py scripts\build_dataset.py
+py scripts\train_baseline.py                      # 실험 1 (베이스라인)
+
+py scripts\p1_create_raw_keypoints.py --input-dir subtle --out-dir data\raw_keypoints_subtle --preview-dir data\previews_subtle
+py scripts\analyze_motion.py --set original=data\raw_keypoints --set subtle=data\raw_keypoints_subtle
+py scripts\build_dataset.py --extra-dir data\raw_keypoints_subtle
+py scripts\train_baseline.py --dataset data\dataset_subtle\windows.npz --train-splits train --name baseline_s42 --seed 42
+py scripts\train_baseline.py --dataset data\dataset_subtle\windows.npz --train-splits train extra_train --name exp2_s42 --seed 42
+py scripts\compare_runs.py --group baseline=baseline_s42,baseline_s43,baseline_s44 --group exp2=exp2_s42,exp2_s43,exp2_s44
+```
+(시드 43, 44도 같은 방식으로 실행)
+
+## 데모 실행
+데모 영상은 학습·검증에 쓰지 않은 별도 영상이며, 키포인트를 학습 데이터와 섞이지 않게 따로 뽑는다.
+```
+py scripts\p1_create_raw_keypoints.py --input-dir demo --out-dir data\raw_keypoints_demo --preview-dir data\previews_demo
+py scripts\demo_predict.py --model results\exp2_s42\model.pt --video demo\demo_full.mp4 --labels demo\demo_labels.csv
+```
+- 정답표(`demo\demo_labels.csv`)는 `start_sec,end_sec,class` 형식이며 `--labels`는 생략 가능(예측 영상만 생성).
+- 결과는 `results\demo\`에 저장: `demo_pred.mp4`(예측 라벨·확신도 표시), `demo_timeline.png`, `demo_segments.csv`, `demo_confusion.png`, `demo_metrics.json`.
+- 손목 움직임이 12cm 미만인 구간은 "still"로 표시하고 정확도에서 제외한다(표시용 규칙, `--rest-range`로 조정, `--no-rest`로 끔).
+- 데모 결과: 동작 중인 프레임 정확도 0.602 (988프레임). class01을 한 번도 예측하지 못함.
+
+## 결과 요약
+| 평가 세트 | 베이스라인 | 실험 2 |
+|---|---|---|
+| val 윈도우 정확도 | 0.990 | 1.000 |
+| extra_val 윈도우 정확도 | 0.634 | 0.839 |
+| extra_val macro F1 | 0.510 | 0.825 |
+
+모델: MLP 720→128→64→3 (직접 구현), 입력 30프레임×8관절×xyz, 영상 단위 분할.
+
+### 읽는 법
+- `val` = 원래 검증 영상(정확한 동작 6개), `extra_val` = 덜 정확하게 수행한 새 검증 영상 6개. 둘 다 학습에 쓰지 않았다.
+- 정확한 동작만 학습한 베이스라인은 `val` 0.990에서 `extra_val` 0.634로 떨어졌고, 덜 정확한 동작 9개를 학습에 추가한 실험 2는 0.839로 회복했다.
+- 데모(1분 영상, 학습에 쓰지 않음)에서는 0.602였고 class01을 한 번도 예측하지 못했다.
+- 한계: 같은 사람·장소·날짜에 촬영했고 평가 영상이 6개뿐이다. 학습 영상 수가 9→18개로 늘어난 효과와 동작 다양성의 효과를 구분하지 못했다.
+
+## 저장소에 포함된 것 / 제외된 것
+- 포함: 코드(`scripts\`), 키포인트(`data\raw_keypoints*`), 영상 분할 정보(`data\dataset\splits.json`), 데모 정답표(`demo\demo_labels.csv`), 학습된 모델(`results\*\model.pt`), 그래프·지표
+- 제외: 원본·데모 영상, 미리보기 영상(`*.mp4`), 큰 중간 파일(`windows.npz`는 `build_dataset.py`가 다시 만듦)

@@ -1,5 +1,0 @@
-name,params,lr,batch,epochs,final_train_loss,final_val_loss,final_val_acc,best_val_acc,time_sec
-baseline_MLP,407050,0.001,64,10,0.0113,0.0767,97.66,97.96,75.2767
-MLP_ReLU_Dropout,407050,0.001,64,10,0.0279,0.0602,98.1,98.1,123.3372
-CNN_2conv,206922,0.001,64,10,0.0098,0.0366,99.0,99.13,293.3022
-baseline_lr0.01,407050,0.01,64,10,0.2022,0.3063,95.17,95.93,29.9152

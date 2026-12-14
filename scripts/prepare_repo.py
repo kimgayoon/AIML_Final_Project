@@ -23,6 +23,10 @@ def copy_tree(src_dir, dst_dir, copied, skipped):
     for p in sorted(src_dir.rglob("*")):
         if not p.is_file():
             continue
+        if src_dir.name.startswith("raw_keypoints") and not p.name.startswith("class") \
+                and p.name != "demo_full.npz" and not p.name.startswith("demo_full"):
+            skipped.append(p)                # only our class*/demo keypoints
+            continue
         if any(part in SKIP_NAMES for part in p.parts) or p.name in SKIP_NAMES \
                 or p.suffix.lower() in VIDEO_EXT or p.suffix == ".pyc":
             skipped.append(p)
@@ -57,8 +61,10 @@ def main():
         for d in sorted(data.iterdir()):
             if d.is_dir() and d.name.startswith("previews"):
                 skipped.append(d)            # preview videos
-            elif d.is_dir():
+            elif d.is_dir() and (d.name.startswith("raw_keypoints") or d.name.startswith("dataset")):
                 copy_tree(d, out / "data" / d.name, copied, skipped)
+            else:
+                skipped.append(d)            # other course material (MNIST, hw_results, ...)
     else:
         missing.append("data/")
 

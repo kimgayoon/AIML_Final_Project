@@ -8,6 +8,8 @@
 ## 환경
 - Python 3.12.10 (Windows, `py` 런처 기준)
 - `py -m pip install -r requirements.txt`
+- Mac/Linux: `py`를 `python3`로, 경로의 `\`를 `/`로 바꿔 실행한다.
+- 모든 경로는 저장소 폴더 기준 상대 경로이며, 저장소를 어디에 풀어도 같은 위치에서 실행하면 된다(`cd 저장소폴더`).
 
 ## 폴더 구조 (원본 영상은 저장소에 포함하지 않음)
 ```
@@ -18,8 +20,16 @@ results/   baseline/, exp2_s42/ ..., comparison/, motion_analysis/
 videos/ subtle/ demo/   (로컬 전용: 클래스별 class00_v01.mp4 형식)
 ```
 
-## 재실행 순서 (영상이 있을 때)
-키포인트(`data\raw_keypoints*`)가 이미 저장소에 있으므로 영상 없이 두 번째 줄부터 실행해도 된다. 학습 영상은 `videos\`(`class00_v01.mp4` 형식)에 둔다.
+## 재실행 순서
+**영상 없이 재현 (권장 확인 순서)** — 저장소에 키포인트와 분할 정보가 들어 있으므로 영상 없이 아래가 실행된다.
+```
+py scripts\build_dataset.py
+py scripts\train_baseline.py
+py scripts\build_dataset.py --extra-dir data\raw_keypoints_subtle
+py scripts\train_baseline.py --dataset data\dataset_subtle\windows.npz --train-splits train extra_train --name exp2_s42 --seed 42
+```
+
+**영상부터 다시 하려면 (영상은 저장소에 없음)** 학습 영상은 `videos\`, 덜 정확한 동작 영상은 `subtle\`에 `class00_v01.mp4` 형식으로 둔다.
 ```
 py scripts\p1_create_raw_keypoints.py
 py scripts\build_dataset.py
@@ -35,6 +45,7 @@ py scripts\compare_runs.py --group baseline=baseline_s42,baseline_s43,baseline_s
 (시드 43, 44도 같은 방식으로 실행)
 
 ## 데모 실행
+데모 영상(MP4)은 저장소에 올리지 않고 E-class에 제출했다. 데모 키포인트(`data\raw_keypoints_demo`)와 정답표는 저장소에 있다. 다른 영상으로 시험하려면 아래 두 명령의 `demo\demo_full.mp4` 자리에 본인 영상을 넣고, 정답표 없이 실행하려면 `--labels ...` 부분을 뺀다.
 데모 영상은 학습·검증에 쓰지 않은 별도 영상이며, 키포인트를 학습 데이터와 섞이지 않게 따로 뽑는다.
 ```
 py scripts\p1_create_raw_keypoints.py --input-dir demo --out-dir data\raw_keypoints_demo --preview-dir data\previews_demo

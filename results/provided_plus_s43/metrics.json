@@ -1,0 +1,252 @@
+{
+  "config": {
+    "batch_size": 16,
+    "epochs": 30,
+    "lr": 0.001,
+    "seed": 43,
+    "train_splits": [
+      "train",
+      "extra_train"
+    ],
+    "selection": "highest validation accuracy (as in p3_train_mlp.py)"
+  },
+  "best_epoch": 14,
+  "splits": {
+    "val": {
+      "acc": 0.9939393939393939,
+      "loss": 0.05516050383448601,
+      "n_windows": 165,
+      "used_for_training": false,
+      "macro_f1": 0.9933339933339932,
+      "per_class": [
+        {
+          "precision": 0.9821428571428571,
+          "recall": 1.0,
+          "f1": 0.9909909909909909,
+          "support": 55
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 64
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.9782608695652174,
+          "f1": 0.989010989010989,
+          "support": 46
+        }
+      ],
+      "confusion": [
+        [
+          55,
+          0,
+          0
+        ],
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          1,
+          0,
+          45
+        ]
+      ],
+      "most_confused_pair": {
+        "class_a": "class00",
+        "class_b": "class02",
+        "class00_as_class02": 0,
+        "class02_as_class00": 1,
+        "total_errors": 1
+      },
+      "per_video_acc": {
+        "class00_v02": 1.0,
+        "class00_v04": 1.0,
+        "class01_v03": 1.0,
+        "class01_v04": 1.0,
+        "class02_v02": 0.9666666666666667,
+        "class02_v04": 1.0
+      }
+    },
+    "extra_train": {
+      "acc": 0.9289617486338798,
+      "loss": 0.16365700960159302,
+      "n_windows": 183,
+      "used_for_training": true,
+      "macro_f1": 0.925988463508005,
+      "per_class": [
+        {
+          "precision": 0.9574468085106383,
+          "recall": 0.8333333333333334,
+          "f1": 0.8910891089108911,
+          "support": 54
+        },
+        {
+          "precision": 0.8985507246376812,
+          "recall": 0.96875,
+          "f1": 0.9323308270676692,
+          "support": 64
+        },
+        {
+          "precision": 0.9402985074626866,
+          "recall": 0.9692307692307692,
+          "f1": 0.9545454545454547,
+          "support": 65
+        }
+      ],
+      "confusion": [
+        [
+          45,
+          5,
+          4
+        ],
+        [
+          2,
+          62,
+          0
+        ],
+        [
+          0,
+          2,
+          63
+        ]
+      ],
+      "most_confused_pair": {
+        "class_a": "class00",
+        "class_b": "class01",
+        "class00_as_class01": 5,
+        "class01_as_class00": 2,
+        "total_errors": 7
+      },
+      "per_video_acc": {
+        "subtle_class00_v02": 1.0,
+        "subtle_class00_v03": 1.0,
+        "subtle_class00_v04": 0.6666666666666666,
+        "subtle_class01_v01": 0.9,
+        "subtle_class01_v03": 1.0,
+        "subtle_class01_v04": 1.0,
+        "subtle_class02_v02": 1.0,
+        "subtle_class02_v03": 1.0,
+        "subtle_class02_v04": 0.9090909090909091
+      }
+    },
+    "extra_val": {
+      "acc": 0.8652482269503546,
+      "loss": 0.5114765763282776,
+      "n_windows": 141,
+      "used_for_training": false,
+      "macro_f1": 0.8500710629079218,
+      "per_class": [
+        {
+          "precision": 0.8524590163934426,
+          "recall": 0.9454545454545454,
+          "f1": 0.8965517241379309,
+          "support": 55
+        },
+        {
+          "precision": 0.9259259259259259,
+          "recall": 0.6097560975609756,
+          "f1": 0.7352941176470589,
+          "support": 41
+        },
+        {
+          "precision": 0.8490566037735849,
+          "recall": 1.0,
+          "f1": 0.9183673469387755,
+          "support": 45
+        }
+      ],
+      "confusion": [
+        [
+          52,
+          2,
+          1
+        ],
+        [
+          9,
+          25,
+          7
+        ],
+        [
+          0,
+          0,
+          45
+        ]
+      ],
+      "most_confused_pair": {
+        "class_a": "class00",
+        "class_b": "class01",
+        "class00_as_class01": 2,
+        "class01_as_class00": 9,
+        "total_errors": 11
+      },
+      "per_video_acc": {
+        "subtle_class00_v01": 1.0,
+        "subtle_class00_v05": 0.9032258064516129,
+        "subtle_class01_v02": 0.5714285714285714,
+        "subtle_class01_v05": 0.65,
+        "subtle_class02_v01": 1.0,
+        "subtle_class02_v05": 1.0
+      }
+    },
+    "train": {
+      "acc": 1.0,
+      "loss": 0.040343787521123886,
+      "n_windows": 233,
+      "used_for_training": true,
+      "macro_f1": 1.0,
+      "per_class": [
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 82
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 85
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 66
+        }
+      ],
+      "confusion": [
+        [
+          82,
+          0,
+          0
+        ],
+        [
+          0,
+          85,
+          0
+        ],
+        [
+          0,
+          0,
+          66
+        ]
+      ],
+      "most_confused_pair": null,
+      "per_video_acc": {
+        "class00_v01": 1.0,
+        "class00_v03": 1.0,
+        "class00_v05": 1.0,
+        "class01_v01": 1.0,
+        "class01_v02": 1.0,
+        "class01_v05": 1.0,
+        "class02_v01": 1.0,
+        "class02_v03": 1.0,
+        "class02_v05": 1.0
+      }
+    }
+  }
+}

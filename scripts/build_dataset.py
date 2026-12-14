@@ -133,6 +133,7 @@ def collect_videos(raw_dir, prefix=None):
 
 
 def main():
+    global JOINT_INDEX, JOINT_NAMES
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raw-dir", default=None, help="Folder with the .npz files.")
@@ -154,7 +155,14 @@ def main():
                          "the rest are held out (extra_val).")
     ap.add_argument("--base-dataset-dir", default="data/dataset",
                     help="Folder holding the original splits.json (used with --extra-dir).")
+    ap.add_argument("--all-joints", action="store_true",
+                    help="Keep all 33 MediaPipe landmarks (99 values per frame) instead of the "
+                         "8 upper-body joints. Used to run the course's provided baseline MLP "
+                         "(30 x 99 input). Give --out-dir so the 8-joint dataset is not overwritten.")
     args = ap.parse_args()
+    if args.all_joints:
+        JOINT_INDEX = list(range(33))
+        JOINT_NAMES = [f"landmark_{i}" for i in range(33)]
 
     raw_dir = find_raw_dir(args.raw_dir)
     extra = bool(args.extra_dir)

@@ -44,6 +44,13 @@ py scripts\compare_runs.py --group baseline=baseline_s42,baseline_s43,baseline_s
 ```
 (시드 43, 44도 같은 방식으로 실행)
 
+**실험 3: 팔꿈치 각도를 입력에 추가** — 입력 한 가지만 바꾼다(좌표 720개 + 좌·우 팔꿈치 각도 60개 = 780개). 영상 분할, 모델 구조, 학습 설정, 학습 영상(`train` + `extra_train`)은 실험 2와 같다.
+```
+py scripts\train_baseline.py --dataset data\dataset_subtle\windows.npz --train-splits train extra_train --add-elbow-angle --name exp3_angle_s42 --seed 42
+py scripts\compare_runs.py --group exp2=exp2_s42,exp2_s43,exp2_s44 --group exp3_angle=exp3_angle_s42,exp3_angle_s43,exp3_angle_s44 --out-name comparison_exp3
+```
+(시드 43, 44도 같은 방식으로 실행)
+
 **수업 제공 베이스라인 MLP(`p3_train_mlp.py`)와의 비교** — 제공 모델은 33개 랜드마크 전체(30×99=2,970)를 입력으로 받으므로 같은 분할로 33개 랜드마크 데이터셋을 따로 만든다. 입력 관절 수만 다르고 영상 분할은 `splits.json`을 그대로 쓴다.
 ```
 py scripts\build_dataset.py --extra-dir data\raw_keypoints_subtle --all-joints --out-dir data\dataset_subtle_all33 --base-dataset-dir data\dataset
@@ -77,6 +84,8 @@ py scripts\demo_predict.py --model results\exp2_s42\model.pt --video demo\demo_f
 모델:
 - 제공 베이스라인: 수업 제공 `p3_train_mlp.py`의 MLP (입력 30프레임×33랜드마크×xyz = 2,970 → 128 → 64 → 3, Dropout 없음, 정규화 없음).
 - 우리 모델: MLP 720→128→64→3 (Dropout 0.2, 입력 30프레임×8관절×xyz, 학습 데이터 기준 z-score), 영상 단위 분할.
+
+실험 3 (새 영상 `extra_val`, 3번 학습 평균): 윈도우 정확도 0.839 ± 0.011 → **0.962 ± 0.004**, class01 recall 0.64 → 0.87, `val` 1.000 유지. 팔꿈치 각도는 좌표에서 계산되는 값이라 새 정보가 아니라 구분하기 쉬운 표현을 준 효과로 해석한다. 평가 영상이 6개뿐이고 가설을 실험 2의 새 영상 오류를 본 뒤에 세웠으므로 데모 등 독립 영상으로 추가 확인이 필요하다. 이 모델은 입력이 780개라 `demo_predict.py`(720개 입력 모델용)에는 아직 연결하지 않았다.
 
 ### 읽는 법
 - `val` = 원래 검증 영상(정확한 동작 6개), `extra_val` = 덜 정확하게 수행한 새 검증 영상 6개. 둘 다 학습에 쓰지 않았다.

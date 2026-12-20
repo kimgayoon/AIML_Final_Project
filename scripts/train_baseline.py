@@ -217,6 +217,23 @@ def print_eval(label, m, names):
         print(f"    {row[0]:<24} true={row[1]:<10} window acc={row[3]}  majority={row[4]}")
 
 
+def elbow_angles(X, joint_names):
+    """Elbow angle per frame in degrees (180 = arm fully straight, smaller = more bent).
+
+    X: (windows, frames, joints, 3). The angle at the elbow is measured between the
+    elbow->shoulder and elbow->wrist vectors, for the left and right arm.
+    Returns (windows, frames * 2): per frame [left, right], frame after frame.
+    """
+    idx = {n: i for i, n in enumerate(joint_names)}
+    out = []
+    for side in ("left", "right"):
+        sh, el, wr = (X[:, :, idx[f"{side}_{n}"], :] for n in ("shoulder", "elbow", "wrist"))
+        a, b = sh - el, wr - el
+        cos = (a * b).sum(-1) / (np.linalg.norm(a, axis=-1) * np.linalg.norm(b, axis=-1) + 1e-8)
+        out.append(np.degrees(np.arccos(np.clip(cos, -1.0, 1.0))))
+    return np.stack(out, axis=-1).reshape(len(X), -1).astype(np.float32)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -232,6 +249,10 @@ def main():
     ap.add_argument("--dropout", type=float, default=0.2)
     ap.add_argument("--weight-decay", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--add-elbow-angle", action="store_true",
+                    help="Experiment 3: append the left and right elbow angle (degrees, one value "
+                         "per frame, computed from shoulder-elbow-wrist) to the 720 coordinates. "
+                         "Nothing else changes (same split, model, settings).")
     args = ap.parse_args()
 
     ds_path = find_dataset(args.dataset)
@@ -258,6 +279,8 @@ def main():
     extra_labels = [s for s in present if s not in args.train_splits and s != "val"]
 
     Xf = X.reshape(len(X), -1).astype(np.float32)       # (N, window*joints*3)
+    if args.add_elbow_angle:
+        Xf = np.concatenate([Xf, elbow_angles(X, [str(j) for j in z["joint_names"]])], axis=1)
     mean = Xf[tr].mean(axis=0)                          # statistics from TRAIN only
     std = Xf[tr].std(axis=0) + 1e-6
     Xf = (Xf - mean) / std

@@ -1,0 +1,114 @@
+{
+  "name": "exp3_angle_s43",
+  "best_epoch": 100,
+  "val_loss": 0.0009383902652189136,
+  "val_acc": 1.0,
+  "train_loss": 1.4449828086071648e-05,
+  "train_acc": 1.0,
+  "macro_f1": 1.0,
+  "val_video_acc": 1.0,
+  "n_params": 108419,
+  "n_train_windows": 416,
+  "n_train_videos": 18,
+  "n_val_windows": 165,
+  "per_class": {
+    "class00": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 55
+    },
+    "class01": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 64
+    },
+    "class02": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 46
+    }
+  },
+  "most_confused_pair": null,
+  "extra_eval": {
+    "extra_val": {
+      "loss": 0.43522459268569946,
+      "acc": 0.9645390070921985,
+      "macro_f1": 0.9608111187058556,
+      "n_windows": 141,
+      "n_videos": 6,
+      "video_acc": 1.0,
+      "per_class": {
+        "class00": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 55
+        },
+        "class01": {
+          "precision": 1.0,
+          "recall": 0.8780487804878049,
+          "f1": 0.9350649350649352,
+          "support": 41
+        },
+        "class02": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526316,
+          "support": 45
+        }
+      },
+      "most_confused_pair": {
+        "class_a": "class01",
+        "class_b": "class02",
+        "class01_as_class02": 5,
+        "class02_as_class01": 0,
+        "total_errors": 5
+      },
+      "confusion": [
+        [
+          55,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          5
+        ],
+        [
+          0,
+          0,
+          45
+        ]
+      ]
+    }
+  },
+  "config": {
+    "dataset": "data/dataset_subtle/windows.npz",
+    "name": "exp3_angle_s43",
+    "out_dir": null,
+    "train_splits": [
+      "train",
+      "extra_train"
+    ],
+    "epochs": 100,
+    "lr": 0.001,
+    "batch_size": 64,
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "weight_decay": 0.0,
+    "seed": 43,
+    "add_elbow_angle": true,
+    "input_dim": 780,
+    "window": 30,
+    "stride": 5,
+    "fps": 30.0,
+    "dataset_file": "/home/claude/aiml_final_project/data/dataset_subtle/windows.npz"
+  }
+}

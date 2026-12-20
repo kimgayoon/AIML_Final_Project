@@ -14,7 +14,8 @@
 ## 폴더 구조 (원본 영상은 저장소에 포함하지 않음)
 ```
 scripts/   p1_create_raw_keypoints.py, build_dataset.py, train_baseline.py,
-           analyze_motion.py, compare_runs.py, evaluate_model.py
+           train_provided_mlp.py, analyze_motion.py, compare_runs.py,
+           demo_predict.py, evaluate_model.py, prepare_repo.py
 data/      raw_keypoints*/ (키포인트 npz), dataset*/ (윈도우, splits.json)
 results/   baseline/, exp2_s42/ ..., comparison/, motion_analysis/
 videos/ subtle/ demo/   (로컬 전용: 클래스별 class00_v01.mp4 형식)
@@ -60,7 +61,7 @@ py scripts\train_provided_mlp.py --dataset data\dataset_subtle_all33\windows.npz
 (시드 43, 44도 같은 방식으로 실행. 학습 설정은 제공 코드 그대로: batch 16, 30회, lr 0.001, Dropout·정규화 없음, 검증 정확도가 가장 높은 회차 선택)
 
 ## 데모 실행
-데모 영상(MP4)은 저장소에 올리지 않고 E-class에 제출했다. 데모 키포인트(`data\raw_keypoints_demo`)와 정답표는 저장소에 있다. 다른 영상으로 시험하려면 아래 두 명령의 `demo\demo_full.mp4` 자리에 본인 영상을 넣고, 정답표 없이 실행하려면 `--labels ...` 부분을 뺀다.
+데모 영상(MP4)은 저장소에 올리지 않고 E-class에 제출한다. 데모 키포인트(`data\raw_keypoints_demo`)와 정답표는 저장소에 있다. 다른 영상으로 시험하려면 아래 두 명령의 `demo\demo_full.mp4` 자리에 본인 영상을 넣고, 정답표 없이 실행하려면 `--labels ...` 부분을 뺀다.
 데모 영상은 학습·검증에 쓰지 않은 별도 영상이며, 키포인트를 학습 데이터와 섞이지 않게 따로 뽑는다.
 ```
 py scripts\p1_create_raw_keypoints.py --input-dir demo --out-dir data\raw_keypoints_demo --preview-dir data\previews_demo
